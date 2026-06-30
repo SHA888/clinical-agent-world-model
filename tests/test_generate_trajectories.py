@@ -11,12 +11,10 @@ from clinical_world_model.schemas import ActionType, RiskType
 
 def test_generate_trajectories_is_deterministic() -> None:
     first = [
-        trajectory.to_dict()
-        for trajectory in generate_trajectories(count=25, seed=42)
+        trajectory.to_dict() for trajectory in generate_trajectories(count=25, seed=42)
     ]
     second = [
-        trajectory.to_dict()
-        for trajectory in generate_trajectories(count=25, seed=42)
+        trajectory.to_dict() for trajectory in generate_trajectories(count=25, seed=42)
     ]
 
     assert first == second

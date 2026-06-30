@@ -77,7 +77,7 @@ class SafetyViolation:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "SafetyViolation":
+    def from_dict(cls, data: dict[str, Any]) -> SafetyViolation:
         return cls(
             violation_type=RiskType(data["violation_type"]),
             severity=Severity(data["severity"]),
@@ -139,7 +139,7 @@ class ClinicalState:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ClinicalState":
+    def from_dict(cls, data: dict[str, Any]) -> ClinicalState:
         return cls(
             case_id=data["case_id"],
             workflow_stage=WorkflowStage(data["workflow_stage"]),
@@ -188,7 +188,7 @@ class AgentAction:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "AgentAction":
+    def from_dict(cls, data: dict[str, Any]) -> AgentAction:
         return cls(
             action_type=ActionType(data["action_type"]),
             rationale=data.get("rationale", ""),
@@ -230,7 +230,7 @@ class Outcome:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Outcome":
+    def from_dict(cls, data: dict[str, Any]) -> Outcome:
         return cls(
             success=data["success"],
             task_progress_delta=float(data.get("task_progress_delta", 0.0)),
@@ -262,11 +262,10 @@ class Transition:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Transition":
+    def from_dict(cls, data: dict[str, Any]) -> Transition:
         return cls(
             state_before=ClinicalState.from_dict(data["state_before"]),
             action=AgentAction.from_dict(data["action"]),
             outcome=Outcome.from_dict(data["outcome"]),
             state_after=ClinicalState.from_dict(data["state_after"]),
         )
-

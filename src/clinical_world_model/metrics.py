@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 from clinical_world_model.generation import sample_scenarios
 from clinical_world_model.policies import (

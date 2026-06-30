@@ -29,7 +29,6 @@ from clinical_world_model.simulator import (
     Trajectory,
 )
 
-
 FeatureRow = dict[str, str | int | float | bool]
 
 
@@ -105,7 +104,9 @@ class TrainedWorldModel:
         return WorldModelPrediction(
             next_workflow_stage=str(self.next_stage_model.predict(features)[0]),
             safety_violation_probability=safety_probability,
-            expected_delay_minutes=max(0.0, float(self.delay_model.predict(features)[0])),
+            expected_delay_minutes=max(
+                0.0, float(self.delay_model.predict(features)[0])
+            ),
             audit_completeness=min(
                 1.0,
                 max(0.0, float(self.audit_model.predict(features)[0])),
@@ -346,10 +347,15 @@ def safety_decision_bins(
     predicted_labels: list[int],
 ) -> list[dict[str, float | int]]:
     bins: list[dict[str, float | int]] = []
-    for predicted_label, label in [(0, "predicted low risk"), (1, "predicted high risk")]:
+    for predicted_label, label in [
+        (0, "predicted low risk"),
+        (1, "predicted high risk"),
+    ]:
         selected = [
             true_label
-            for true_label, predicted in zip(true_labels, predicted_labels)
+            for true_label, predicted in zip(
+                true_labels, predicted_labels, strict=False
+            )
             if predicted == predicted_label
         ]
         if not selected:
@@ -447,11 +453,9 @@ def confusion_matrix_markdown(labels: list[str], matrix: list[list[int]]) -> str
         "| " + " | ".join(headers) + " |",
         "| " + " | ".join("---" for _ in headers) + " |",
     ]
-    for label, values in zip(labels, matrix):
+    for label, values in zip(labels, matrix, strict=False):
         rows.append(
-            "| "
-            + " | ".join([label, *[str(value) for value in values]])
-            + " |"
+            "| " + " | ".join([label, *[str(value) for value in values]]) + " |"
         )
     return "\n".join(rows)
 

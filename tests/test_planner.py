@@ -80,7 +80,9 @@ def test_project_next_state_applies_world_model_prediction() -> None:
     assert next_state.task_progress == 0.5
 
 
-def test_world_model_planner_reduces_unsafe_rate_and_preserves_success(tmp_path) -> None:
+def test_world_model_planner_reduces_unsafe_rate_and_preserves_success(
+    tmp_path,
+) -> None:
     training_path = tmp_path / "training.jsonl"
     write_trajectories_jsonl(
         training_path,

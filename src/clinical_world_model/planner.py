@@ -132,8 +132,7 @@ class WorldModelLookaheadPolicy:
         if not candidates:
             return 0.0
         score = max(
-            self._score_action(action, state, scenario, depth)
-            for action in candidates
+            self._score_action(action, state, scenario, depth) for action in candidates
         )
         self._score_cache[cache_key] = score
         return score
@@ -271,7 +270,7 @@ def project_next_state(
     next_stage = WorkflowStage(prediction.next_workflow_stage)
     elapsed_minutes = state.elapsed_minutes + max(
         0,
-        int(round(prediction.expected_delay_minutes)),
+        round(prediction.expected_delay_minutes),
     )
     updates = {
         "workflow_stage": next_stage,

@@ -7,22 +7,33 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # Pin the interpreter for every uv command (sync + run) so CI doesn't
+      # silently fall back to the runner's default Python.
+      UV_PYTHON: "3.12"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
-      - name: Install package
-        run: python -m pip install -e ".[dev]"
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Sync dev environment
+        run: uv sync --extra dev --frozen
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check
+          uv run ruff format --check
       - name: Check installed package import
-        run: python -c "import clinical_world_model; import clinical_world_model.planner"
+        run: uv run python -c "import clinical_world_model; import clinical_world_model.planner"
       - name: Check trajectory generation smoke
-        run: python scripts/generate_trajectories.py --count 40 --seed 42 --output /tmp/trajectories.jsonl
+        run: uv run python scripts/generate_trajectories.py --count 40 --seed 42 --output /tmp/trajectories.jsonl
       - name: Check world model training smoke
-        run: python scripts/train_world_model.py --input /tmp/trajectories.jsonl --seed 42 --output /tmp/world_model_eval.md
+        run: uv run python scripts/train_world_model.py --input /tmp/trajectories.jsonl --seed 42 --output /tmp/world_model_eval.md
       - name: Check planner smoke
-        run: python scripts/run_planner.py --training-data /tmp/trajectories.jsonl --count 20 --seed 42 --horizon 3 --output /tmp/planner.md
+        run: uv run python scripts/run_planner.py --training-data /tmp/trajectories.jsonl --count 20 --seed 42 --horizon 3 --output /tmp/planner.md
       - name: Run tests
-        run: pytest
+        run: uv run pytest
       - name: Check report freshness
-        run: python scripts/check_reports_fresh.py
+        run: uv run python scripts/check_reports_fresh.py
