@@ -1,9 +1,20 @@
-PYTHON ?= python
+PYTHON ?= uv run python
 
-.PHONY: verify smoke reports check-reports release-check
+.PHONY: verify lint format fix smoke reports check-reports release-check
 
 verify:
 	$(PYTHON) -m pytest
+
+lint:
+	uv run ruff check
+	uv run ruff format --check
+
+format:
+	uv run ruff format
+
+fix:
+	uv run ruff check --fix
+	uv run ruff format
 
 smoke:
 	$(PYTHON) -c "import subprocess, sys; subprocess.run([sys.executable, '-c', 'import clinical_world_model; import clinical_world_model.planner; print(clinical_world_model.__file__)'], cwd='/tmp', check=True)"
@@ -20,4 +31,4 @@ reports:
 check-reports:
 	$(PYTHON) scripts/check_reports_fresh.py
 
-release-check: smoke verify check-reports
+release-check: lint smoke verify check-reports

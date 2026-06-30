@@ -217,3 +217,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local agent / harness state (not part of the project)
+.claude/
+.harness-mem/
