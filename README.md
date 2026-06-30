@@ -1,6 +1,6 @@
 # Clinical Agent World Model
 
-[![CI](https://github.com/Zhenwu-C-Wang/clinical-agent-world-model/actions/workflows/ci.yml/badge.svg)](https://github.com/Zhenwu-C-Wang/clinical-agent-world-model/actions/workflows/ci.yml)
+[![CI](https://github.com/SHA888/clinical-agent-world-model/actions/workflows/ci.yml/badge.svg)](https://github.com/SHA888/clinical-agent-world-model/actions/workflows/ci.yml)
 
 A reproducible synthetic hospital workflow world model for testing whether tool-using clinical AI agents can plan safer actions before touching real clinical systems.
 
@@ -132,12 +132,28 @@ The stress evaluation over-samples high-acuity cases, sensitive context, order s
 
 ## Roadmap
 
+Full milestone definitions of done live in [`reports/roadmap.md`](reports/roadmap.md), which is the canonical source.
+
+Shipped (v0.1.x):
+
 - M0: project skeleton, schema, examples, minimal simulator, pytest, CI.
 - M1: rule-based hospital workflow simulator and 1,000+ synthetic trajectories.
 - M2: baseline policies and metrics.
 - M3: learned transition/risk world model.
 - M4: 3-step lookahead planner.
 - M5: portfolio release v0.1.2 with final report, reproducible editable installs, and release packaging.
+- M6: synthetic stress evaluation under a harder distribution.
+
+Planned toward v1.0.0:
+
+- M7: real LLM tool-using agent harness with world-model lookahead (v0.2.x).
+- M8: pluggable agent evaluation harness and leaderboard (v0.3.x).
+- M9: higher-fidelity world model with calibrated uncertainty (v0.4.x).
+- M10: richer multi-step workflow distribution (v0.5.x–v0.6.x).
+- M11: adversarial red-team safety suite, CI-gated (v0.7.x–v0.8.x).
+- M12: safety under distribution shift (v0.9.x).
+
+See the [v1.0.0 release gate](reports/roadmap.md#v100-release-gate) for what graduates the project to a stable, SemVer-committed API.
 
 ## Limitations
 
