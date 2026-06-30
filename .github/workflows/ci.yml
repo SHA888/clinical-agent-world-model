@@ -7,6 +7,10 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # Pin the interpreter for every uv command (sync + run) so CI doesn't
+      # silently fall back to the runner's default Python.
+      UV_PYTHON: "3.12"
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
@@ -14,7 +18,7 @@ jobs:
         with:
           enable-cache: true
       - name: Set up Python
-        run: uv python install 3.11
+        run: uv python install 3.12
       - name: Sync dev environment
         run: uv sync --extra dev --frozen
       - name: Lint (ruff)

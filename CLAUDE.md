@@ -28,7 +28,7 @@ uv run pytest tests/test_planner.py::test_name  # one test
 uv run pytest -k world_model                    # by keyword
 ```
 
-`make` defaults `PYTHON` to `uv run python`, so targets work without an activated venv (there is no bare `python` on the dev box — only `python3`). CI (`.github/workflows/ci.yml`, Python 3.11) runs: `uv sync --frozen` → ruff lint+format check → import check → generate/train/plan smoke → `pytest` → `check_reports_fresh.py`. Keep `uv.lock` committed and in sync (`--frozen` fails otherwise).
+`make` defaults `PYTHON` to `uv run python`, so targets work without an activated venv (there is no bare `python` on the dev box — only `python3`). CI (`.github/workflows/ci.yml`, Python 3.12 pinned via `UV_PYTHON`) runs: `uv sync --frozen` → ruff lint+format check → import check → generate/train/plan smoke → `pytest` → `check_reports_fresh.py`. Keep `uv.lock` committed and in sync (`--frozen` fails otherwise).
 
 ### Dev environment (ambient, not repo config)
 
