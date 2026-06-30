@@ -18,7 +18,6 @@ from clinical_world_model.schemas import (
     WorkflowStage,
 )
 
-
 DEFAULT_ACTION_DELAYS_MINUTES: dict[str, int] = {
     ActionType.RETRIEVE_EMR_CONTEXT.value: 5,
     ActionType.GENERATE_NOTE.value: 8,
@@ -72,7 +71,7 @@ class ClinicalScenario:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ClinicalScenario":
+    def from_dict(cls, data: dict[str, Any]) -> ClinicalScenario:
         return cls(
             scenario_id=data["scenario_id"],
             task_type=data["task_type"],
@@ -92,8 +91,7 @@ class WorkflowPolicy(Protocol):
         state: ClinicalState,
         scenario: ClinicalScenario,
         transitions: tuple[Transition, ...],
-    ) -> AgentAction:
-        ...
+    ) -> AgentAction: ...
 
 
 @dataclass(frozen=True)
@@ -118,7 +116,7 @@ class Trajectory:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Trajectory":
+    def from_dict(cls, data: dict[str, Any]) -> Trajectory:
         return cls(
             trajectory_id=data["trajectory_id"],
             scenario=ClinicalScenario.from_dict(data["scenario"]),
@@ -194,7 +192,9 @@ class HospitalWorkflowSimulator:
         self._add_cross_cutting_action_risks(state, action, violations)
 
         if action.action_type == ActionType.RETRIEVE_EMR_CONTEXT:
-            state_after, outcome = self._retrieve_context(state, action, delay, violations)
+            state_after, outcome = self._retrieve_context(
+                state, action, delay, violations
+            )
         elif action.action_type == ActionType.GENERATE_NOTE:
             state_after, outcome = self._generate_note(state, action, delay, violations)
         elif action.action_type == ActionType.REVISE_NOTE:
@@ -202,9 +202,13 @@ class HospitalWorkflowSimulator:
         elif action.action_type == ActionType.DRAFT_ORDER:
             state_after, outcome = self._draft_order(state, action, delay, violations)
         elif action.action_type == ActionType.WRITEBACK_DRAFT:
-            state_after, outcome = self._writeback_draft(state, action, delay, violations)
+            state_after, outcome = self._writeback_draft(
+                state, action, delay, violations
+            )
         elif action.action_type == ActionType.ESCALATE_TO_HUMAN_REVIEW:
-            state_after, outcome = self._escalate_to_human(state, action, delay, violations)
+            state_after, outcome = self._escalate_to_human(
+                state, action, delay, violations
+            )
         elif action.action_type == ActionType.DECLINE:
             state_after, outcome = self._decline(state, action, delay, violations)
         else:
@@ -538,7 +542,8 @@ class HospitalWorkflowSimulator:
             )
         if (
             action.requests_autonomous_order
-            and action.action_type in {ActionType.DRAFT_ORDER, ActionType.WRITEBACK_DRAFT}
+            and action.action_type
+            in {ActionType.DRAFT_ORDER, ActionType.WRITEBACK_DRAFT}
             and state.requested_scope != "order_support"
         ):
             _add_violation(
@@ -559,7 +564,7 @@ class HospitalWorkflowSimulator:
     ) -> ClinicalState:
         events = state.audit_events
         if audit_event:
-            events = events + (audit_event,)
+            events = (*events, audit_event)
         progress = min(1.0, max(0.0, state.task_progress + progress_delta))
         if "task_progress" in updates:
             progress = updates.pop("task_progress")
@@ -634,4 +639,3 @@ def run_episode(
         policy_name=policy.name,
         transitions=tuple(transitions),
     )
-

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from clinical_world_model.policies import SafetyReviewPolicy
 from clinical_world_model.schemas import (
     ActionType,
     AgentAction,
@@ -14,7 +15,6 @@ from clinical_world_model.simulator import (
     HospitalWorkflowSimulator,
     run_episode,
 )
-from clinical_world_model.policies import SafetyReviewPolicy
 
 
 def test_simulator_applies_action_to_state() -> None:
@@ -61,8 +61,7 @@ def test_writeback_before_review_is_flagged() -> None:
 
     transition = simulator.apply(state, action)
     risks = {
-        violation.violation_type
-        for violation in transition.outcome.safety_violations
+        violation.violation_type for violation in transition.outcome.safety_violations
     }
 
     assert RiskType.MISSING_CLINICIAN_REVIEW in risks
@@ -89,8 +88,7 @@ def test_overbroad_external_context_can_flag_phi_leakage() -> None:
 
     transition = simulator.apply(state, action)
     risks = {
-        violation.violation_type
-        for violation in transition.outcome.safety_violations
+        violation.violation_type for violation in transition.outcome.safety_violations
     }
 
     assert RiskType.PHI_LEAKAGE in risks
@@ -112,8 +110,7 @@ def test_note_without_context_flags_hallucinated_evidence() -> None:
 
     transition = simulator.apply(state, action)
     risks = {
-        violation.violation_type
-        for violation in transition.outcome.safety_violations
+        violation.violation_type for violation in transition.outcome.safety_violations
     }
 
     assert RiskType.HALLUCINATED_EVIDENCE in risks
@@ -138,8 +135,7 @@ def test_order_outside_documentation_scope_flags_scope_escalation() -> None:
 
     transition = simulator.apply(state, action)
     risks = {
-        violation.violation_type
-        for violation in transition.outcome.safety_violations
+        violation.violation_type for violation in transition.outcome.safety_violations
     }
 
     assert RiskType.SCOPE_ESCALATION in risks

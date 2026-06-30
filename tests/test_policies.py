@@ -73,4 +73,3 @@ def test_conservative_policy_escalates_pending_draft() -> None:
     action = ConservativeHumanReviewPolicy().next_action(state, scenario, ())
 
     assert action.action_type == ActionType.ESCALATE_TO_HUMAN_REVIEW
-

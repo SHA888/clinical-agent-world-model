@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 from clinical_world_model.policies import generation_policies
 from clinical_world_model.simulator import (
@@ -41,7 +41,9 @@ def generate_trajectories(
     return trajectories
 
 
-def write_trajectories_jsonl(path: str | Path, trajectories: Iterable[Trajectory]) -> None:
+def write_trajectories_jsonl(
+    path: str | Path, trajectories: Iterable[Trajectory]
+) -> None:
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as file:
@@ -57,4 +59,3 @@ def read_trajectories_jsonl(path: str | Path) -> list[Trajectory]:
             if stripped:
                 records.append(Trajectory.from_dict(json.loads(stripped)))
     return records
-

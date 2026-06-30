@@ -60,4 +60,3 @@ def test_invalid_progress_rejected() -> None:
         assert "task_progress" in str(error)
     else:
         raise AssertionError("Expected invalid progress to be rejected")
-
